@@ -1,0 +1,35 @@
+{
+  "name": "test-security-initiative",
+  "displayName": "Test Security Initiative",
+  "description": "A collection of security policies for testing",
+  "policyType": "Custom",
+  "parameters": {
+    "environmentTag": {
+      "type": "String",
+      "defaultValue": "production"
+    }
+  },
+  "policyDefinitions": [
+    {
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/test-require-tag",
+      "parameters": {
+        "tagName": {
+          "value": "[parameters('environmentTag')]"
+        }
+      },
+      "groupNames": ["Security"]
+    }
+  ],
+  "policyDefinitionGroups": [
+    {
+      "name": "Security",
+      "displayName": "Security Controls",
+      "category": "Security",
+      "description": "Policies that enforce security requirements",
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/security_baseline"
+    }
+  ],
+  "metadata": {
+    "category": "Security"
+  }
+}

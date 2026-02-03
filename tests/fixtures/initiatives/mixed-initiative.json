@@ -1,0 +1,36 @@
+{
+  "name": "test-mixed-initiative",
+  "displayName": "Test Mixed Initiative",
+  "description": "Initiative with both custom and built-in policy references",
+  "policyType": "Custom",
+  "parameters": {},
+  "policyDefinitions": [
+    {
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/test-require-tag",
+      "parameters": {},
+      "groupNames": ["Custom"],
+      "policyDefinitionReferenceId": "CustomPolicyRef"
+    },
+    {
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/06a78e20-9358-41c9-923c-fb736d382a4d",
+      "parameters": {},
+      "groupNames": ["BuiltIn"],
+      "policyDefinitionReferenceId": "BuiltInPolicyRef"
+    }
+  ],
+  "policyDefinitionGroups": [
+    {
+      "name": "Custom",
+      "displayName": "Custom Policies",
+      "description": "Custom policies created by this module"
+    },
+    {
+      "name": "BuiltIn",
+      "displayName": "Built-in Policies",
+      "description": "Azure built-in policies"
+    }
+  ],
+  "metadata": {
+    "category": "Testing"
+  }
+}

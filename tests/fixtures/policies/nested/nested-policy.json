@@ -1,0 +1,16 @@
+{
+  "properties": {
+    "displayName": "Nested Policy Test",
+    "description": "Test policy in nested folder structure",
+    "mode": "All",
+    "policyRule": {
+      "if": {
+        "field": "type",
+        "equals": "Microsoft.Resources/resourceGroups"
+      },
+      "then": {
+        "effect": "audit"
+      }
+    }
+  }
+}

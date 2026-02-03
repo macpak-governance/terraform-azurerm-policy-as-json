@@ -1,0 +1,43 @@
+{
+  "name": "storage-security-initiative",
+  "displayName": "Storage Security Initiative",
+  "description": "A collection of security policies for Azure Storage accounts",
+  "policyType": "Custom",
+  "parameters": {
+    "httpsEffect": {
+      "type": "String",
+      "defaultValue": "Deny",
+      "allowedValues": [
+        "Audit",
+        "Deny",
+        "Disabled"
+      ],
+      "metadata": {
+        "displayName": "HTTPS Effect",
+        "description": "Effect for HTTPS enforcement policy"
+      }
+    }
+  },
+  "policyDefinitions": [
+    {
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/404c3081-a854-4457-ae30-26a93ef643f9",
+      "parameters": {
+        "effect": {
+          "value": "[parameters('httpsEffect')]"
+        }
+      },
+      "groupNames": ["Storage Security"]
+    }
+  ],
+  "policyDefinitionGroups": [
+    {
+      "name": "Storage Security",
+      "displayName": "Storage Security Controls",
+      "category": "Security",
+      "description": "Policies that enforce security requirements for Azure Storage"
+    }
+  ],
+  "metadata": {
+    "category": "Security"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "compute-security-initiative",
+  "displayName": "Compute Security Initiative",
+  "description": "A collection of security policies for compute resources including managed disks",
+  "policyType": "Custom",
+  "parameters": {
+    "diskEffect": {
+      "type": "String",
+      "defaultValue": "Audit",
+      "allowedValues": [
+        "Audit",
+        "Deny",
+        "Disabled"
+      ],
+      "metadata": {
+        "displayName": "Disk Public Network Access Effect",
+        "description": "Effect for the managed disk public network access policy"
+      }
+    }
+  },
+  "policyDefinitions": [
+    {
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/8405fdab-1faf-48aa-b702-999c9c172094",
+      "parameters": {
+        "effect": {
+          "value": "[parameters('diskEffect')]"
+        }
+      },
+      "groupNames": ["Compute Security"]
+    }
+  ],
+  "policyDefinitionGroups": [
+    {
+      "name": "Compute Security",
+      "displayName": "Compute Security Controls",
+      "category": "Compute",
+      "description": "Policies that enforce security requirements for compute resources"
+    }
+  ],
+  "metadata": {
+    "category": "Compute"
+  }
+}

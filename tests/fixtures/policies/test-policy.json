@@ -1,0 +1,28 @@
+{
+  "name": "test-require-tag",
+  "displayName": "Require a specific tag",
+  "description": "This policy requires a specific tag on resources",
+  "policyType": "Custom",
+  "mode": "Indexed",
+  "policyRule": {
+    "if": {
+      "field": "[concat('tags[', parameters('tagName'), ']')]",
+      "exists": "false"
+    },
+    "then": {
+      "effect": "deny"
+    }
+  },
+  "parameters": {
+    "tagName": {
+      "type": "String",
+      "metadata": {
+        "displayName": "Tag Name",
+        "description": "Name of the tag, such as 'environment'"
+      }
+    }
+  },
+  "metadata": {
+    "category": "Tags"
+  }
+}

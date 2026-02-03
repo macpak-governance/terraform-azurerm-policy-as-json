@@ -1,0 +1,1 @@
+# No variables needed for this example as the module only requires folder paths

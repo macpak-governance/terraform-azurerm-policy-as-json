@@ -1,0 +1,28 @@
+{
+  "name": "require-tag-example",
+  "displayName": "Require a tag on resources",
+  "description": "Enforces a required tag and its value on resources",
+  "policyType": "Custom",
+  "mode": "Indexed",
+  "policyRule": {
+    "if": {
+      "field": "[concat('tags[', parameters('tagName'), ']')]",
+      "exists": "false"
+    },
+    "then": {
+      "effect": "deny"
+    }
+  },
+  "parameters": {
+    "tagName": {
+      "type": "String",
+      "metadata": {
+        "displayName": "Tag Name",
+        "description": "Name of the tag, such as 'environment'"
+      }
+    }
+  },
+  "metadata": {
+    "category": "Tags"
+  }
+}

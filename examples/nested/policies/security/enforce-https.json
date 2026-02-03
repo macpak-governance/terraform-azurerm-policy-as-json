@@ -1,0 +1,42 @@
+{
+  "name": "enforce-https-storage",
+  "displayName": "Enforce HTTPS for Storage Accounts",
+  "description": "This policy enforces that storage accounts only allow HTTPS traffic",
+  "policyType": "Custom",
+  "mode": "Indexed",
+  "policyRule": {
+    "if": {
+      "allOf": [
+        {
+          "field": "type",
+          "equals": "Microsoft.Storage/storageAccounts"
+        },
+        {
+          "field": "Microsoft.Storage/storageAccounts/supportsHttpsTrafficOnly",
+          "notEquals": "true"
+        }
+      ]
+    },
+    "then": {
+      "effect": "[parameters('effect')]"
+    }
+  },
+  "parameters": {
+    "effect": {
+      "type": "String",
+      "defaultValue": "Deny",
+      "allowedValues": [
+        "Audit",
+        "Deny",
+        "Disabled"
+      ],
+      "metadata": {
+        "displayName": "Effect",
+        "description": "The effect determines what happens when the policy rule is evaluated to match"
+      }
+    }
+  },
+  "metadata": {
+    "category": "Security"
+  }
+}

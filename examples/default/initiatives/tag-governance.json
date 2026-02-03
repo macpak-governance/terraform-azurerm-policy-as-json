@@ -1,0 +1,46 @@
+{
+  "name": "tag-governance-initiative",
+  "displayName": "Tag Governance Initiative",
+  "description": "A collection of policies for tag governance",
+  "policyType": "Custom",
+  "parameters": {
+    "tagName": {
+      "type": "String",
+      "metadata": {
+        "displayName": "Name of the tag to require",
+        "description": "Name of the tag to require"
+      }
+    },
+    "tagValue": {
+      "type": "String",
+      "metadata": {
+        "displayName": "Value of the tag to require",
+        "description": "Value of the tag to require"
+      }
+    }
+  },
+  "policyDefinitions": [
+    {
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/1e30110a-5ceb-460c-a204-c1c3969c6d62",
+      "parameters": {
+        "tagName": {
+          "value": "[parameters('tagName')]"
+        },
+        "tagValue": {
+          "value": "[parameters('tagValue')]"
+        }
+      },
+      "groupNames": ["Tags"]
+    }
+  ],
+  "policyDefinitionGroups": [
+      {
+        "name": "Tags",
+        "category": "Tags",
+        "description": "Policies for enforcing and managing tags on Azure resources"
+      }
+    ],
+  "metadata": {
+    "category": "Tags"
+  }
+}
