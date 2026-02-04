@@ -13,8 +13,23 @@ This example demonstrates the basic usage of the Azure Policy Library module wit
 ## Prerequisites
 
 - Azure CLI logged in or Service Principal configured
-- Terraform >= 1.6
+- Terraform >= 1.7
 - Subscription-level permissions for policy management
+- Azure subscription ID (set via `ARM_SUBSCRIPTION_ID` environment variable or `subscription_id` variable)
+
+## Usage
+
+```bash
+# Set your Azure subscription ID
+export ARM_SUBSCRIPTION_ID="your-subscription-id"
+
+# Initialize and plan
+terraform init
+terraform plan
+
+# Apply changes
+terraform apply
+```
 
 ## Requirements
 
@@ -22,7 +37,7 @@ This example demonstrates the basic usage of the Azure Policy Library module wit
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.6 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.7 |
 | <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 3.71, < 5.0 |
 
 ## Providers
@@ -49,7 +64,9 @@ No resources.
 
 ## Inputs
 
-No inputs.
+| Name | Description | Type | Default | Required |
+|------|-------------|------|---------|:--------:|
+| <a name="input_subscription_id"></a> [subscription\_id](#input\_subscription\_id) | The Azure subscription ID where policies will be deployed. Can be set via ARM\_SUBSCRIPTION\_ID environment variable. | `string` | `null` | no |
 
 ## Outputs
 
@@ -77,6 +94,7 @@ After deploying this example:
 To clean up the resources created by this example:
 
 ```bash
+export ARM_SUBSCRIPTION_ID="your-subscription-id"
 terraform destroy
 ```
 
