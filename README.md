@@ -189,7 +189,7 @@ The module automatically resolves custom policy references to the actual resourc
 
 | Name | Version |
 |------|---------|
-| terraform | >= 1.6 |
+| terraform | >= 1.7 |
 | azurerm | >= 3.71, < 5.0 |
 
 ## Inputs
