@@ -1,7 +1,7 @@
 {
   "name": "tag-governance-initiative",
   "displayName": "Tag Governance Initiative",
-  "description": "A collection of policies for tag governance",
+  "description": "A collection of policies for tag governance - demonstrates both custom and built-in policy references",
   "policyType": "Custom",
   "parameters": {
     "tagName": {
@@ -21,7 +21,18 @@
   },
   "policyDefinitions": [
     {
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/require-tag-example",
+      "policyDefinitionReferenceId": "CustomRequireTag",
+      "parameters": {
+        "tagName": {
+          "value": "[parameters('tagName')]"
+        }
+      },
+      "groupNames": ["Custom"]
+    },
+    {
       "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/1e30110a-5ceb-460c-a204-c1c3969c6d62",
+      "policyDefinitionReferenceId": "BuiltInRequireTagValue",
       "parameters": {
         "tagName": {
           "value": "[parameters('tagName')]"
@@ -30,16 +41,23 @@
           "value": "[parameters('tagValue')]"
         }
       },
-      "groupNames": ["Tags"]
+      "groupNames": ["BuiltIn"]
     }
   ],
   "policyDefinitionGroups": [
-      {
-        "name": "Tags",
-        "category": "Tags",
-        "description": "Policies for enforcing and managing tags on Azure resources"
-      }
-    ],
+    {
+      "name": "Custom",
+      "displayName": "Custom Policies",
+      "category": "Tags",
+      "description": "Custom tag policies created by this module"
+    },
+    {
+      "name": "BuiltIn",
+      "displayName": "Built-in Policies",
+      "category": "Tags",
+      "description": "Azure built-in tag policies"
+    }
+  ],
   "metadata": {
     "category": "Tags"
   }

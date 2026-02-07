@@ -5,10 +5,34 @@ This example demonstrates the basic usage of the Azure Policy Library module wit
 
 ## Features
 
-- Creates a resource group for policy resources
 - Defines a custom policy for tag enforcement
-- Assigns the policy to the subscription scope
-- Uses default settings for most parameters
+- Creates an initiative that references both custom and built-in policies
+- Demonstrates automatic custom policy ID resolution
+- Deploys to subscription scope
+
+## Custom Policy Resolution
+
+This example demonstrates a key feature: **initiatives can reference custom policies by name**.
+
+In `initiatives/tag-governance.json`, the initiative references:
+
+1. **Custom policy** (`require-tag-example`): The module automatically resolves this to the actual Azure resource ID
+2. **Built-in policy** (`1e30110a-5ceb-460c-a204-c1c3969c6d62`): Passed through unchanged
+
+```json
+"policyDefinitions": [
+  {
+    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/require-tag-example",
+    "policyDefinitionReferenceId": "CustomRequireTag"
+  },
+  {
+    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/1e30110a-5ceb-460c-a204-c1c3969c6d62",
+    "policyDefinitionReferenceId": "BuiltInRequireTagValue"
+  }
+]
+```
+
+This resolution also ensures proper destroy ordering - the initiative is deleted before the custom policy it references.
 
 ## Prerequisites
 
