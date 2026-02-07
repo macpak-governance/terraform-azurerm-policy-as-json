@@ -1,11 +1,11 @@
 variable "policy_definitions_folder" {
   type        = string
-  description = "Path to the folder containing Azure policy definition JSON files (e.g., 'policy/policies')"
+  description = "Path to the folder containing Azure policy definition JSON files. If the folder is empty or doesn't exist, no policy definitions will be created (no error is raised)."
 }
 
 variable "policy_initiatives_folder" {
   type        = string
-  description = "Path to the folder containing Azure policy initiative (policy set) definition JSON files (e.g., 'policy/initiatives')"
+  description = "Path to the folder containing Azure policy initiative (policy set) definition JSON files. If the folder is empty or doesn't exist, no initiatives will be created (no error is raised)."
 }
 
 variable "management_group_id" {

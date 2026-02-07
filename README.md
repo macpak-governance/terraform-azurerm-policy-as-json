@@ -42,6 +42,14 @@ That's it. All JSON files in those folders are automatically deployed.
 
 ## Known Limitations
 
+### Empty or Non-Existent Folders
+
+If a folder path doesn't exist or contains no JSON files, the module will simply create zero resources for that type - no error is raised. This is intentional behavior that allows:
+
+- Starting with policies only (empty initiatives folder)
+- Starting with initiatives only (empty policies folder)
+- Gradual migration by adding files incrementally
+
 ### Policy Deletion Requires Two-Step Apply
 
 Due to a [Terraform core limitation](https://github.com/hashicorp/terraform/issues/32136), removing a policy that's referenced by an initiative requires a two-step process:
@@ -188,8 +196,8 @@ The module automatically resolves custom policy references to the actual resourc
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| policy_definitions_folder | Path to folder containing policy definition JSON files | `string` | n/a | yes |
-| policy_initiatives_folder | Path to folder containing initiative JSON files | `string` | n/a | yes |
+| policy_definitions_folder | Path to folder containing policy definition JSON files. Empty/non-existent folder = no policies created. | `string` | n/a | yes |
+| policy_initiatives_folder | Path to folder containing initiative JSON files. Empty/non-existent folder = no initiatives created. | `string` | n/a | yes |
 | management_group_id | Management group ID for scope. Empty = subscription scope | `string` | `""` | no |
 
 ## Outputs

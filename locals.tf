@@ -1,5 +1,7 @@
 locals {
   # 1) Recursively gather files
+  # Note: fileset returns empty set for non-existent folders, so validation
+  # happens when file() is called on the JSON files in the policies/initiatives maps
   policy_files     = fileset(var.policy_definitions_folder, "**/*.json")
   initiative_files = fileset(var.policy_initiatives_folder, "**/*.json")
 

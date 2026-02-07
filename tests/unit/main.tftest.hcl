@@ -145,3 +145,24 @@ run "test_empty_folders" {
     error_message = "Should handle empty initiative folders gracefully"
   }
 }
+
+# Test that non-existent folders are handled gracefully (same as empty folders)
+# fileset() returns empty set for non-existent folders, resulting in 0 resources
+run "test_nonexistent_folders" {
+  command = plan
+
+  variables {
+    policy_definitions_folder = "tests/fixtures/nonexistent"
+    policy_initiatives_folder = "tests/fixtures/nonexistent"
+  }
+
+  assert {
+    condition     = length(azurerm_policy_definition.this) == 0
+    error_message = "Should handle non-existent policy folders gracefully"
+  }
+
+  assert {
+    condition     = length(azurerm_policy_set_definition.this) == 0
+    error_message = "Should handle non-existent initiative folders gracefully"
+  }
+}
