@@ -68,6 +68,17 @@ run "test_mixed_policy_references" {
     condition     = azurerm_policy_set_definition.this["mixed-initiative"].policy_definition_reference[1].policy_definition_id == "/providers/Microsoft.Authorization/policyDefinitions/06a78e20-9358-41c9-923c-fb736d382a4d"
     error_message = "Built-in policy reference should pass through unchanged (not resolved to a resource)"
   }
+
+  # Test 3: Verify reference_id is correctly mapped from policyDefinitionReferenceId
+  assert {
+    condition     = azurerm_policy_set_definition.this["mixed-initiative"].policy_definition_reference[0].reference_id == "CustomPolicyRef"
+    error_message = "Custom policy reference_id should be mapped from policyDefinitionReferenceId"
+  }
+
+  assert {
+    condition     = azurerm_policy_set_definition.this["mixed-initiative"].policy_definition_reference[1].reference_id == "BuiltInPolicyRef"
+    error_message = "Built-in policy reference_id should be mapped from policyDefinitionReferenceId"
+  }
 }
 
 # Test that policy groups are correctly assigned

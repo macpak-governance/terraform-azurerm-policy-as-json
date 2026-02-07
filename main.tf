@@ -51,6 +51,7 @@ resource "azurerm_policy_set_definition" "this" {
         ].id,
         policy_definition_reference.value.policyDefinitionId
       )
+      reference_id       = try(policy_definition_reference.value.policyDefinitionReferenceId, null)
       parameter_values   = try(jsonencode(policy_definition_reference.value.parameters), null)
       policy_group_names = try(policy_definition_reference.value.groupNames, null)
     }
@@ -100,6 +101,7 @@ resource "azurerm_management_group_policy_set_definition" "this" {
         ].id,
         policy_definition_reference.value.policyDefinitionId
       )
+      reference_id       = try(policy_definition_reference.value.policyDefinitionReferenceId, null)
       parameter_values   = try(jsonencode(policy_definition_reference.value.parameters), null)
       policy_group_names = try(policy_definition_reference.value.groupNames, null)
     }
