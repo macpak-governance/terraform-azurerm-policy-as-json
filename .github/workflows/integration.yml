@@ -7,7 +7,7 @@ on:
       environment:
         description: 'Environment to run tests against'
         required: true
-        default: 'mp-prod'
+        default: 'integration'
         type: choice
         options:
           - integration
@@ -23,7 +23,7 @@ jobs:
   integration:
     name: Integration Tests
     runs-on: ubuntu-latest
-    environment: ${{ inputs.environment || 'mp-prod' }}
+    environment: ${{ inputs.environment || 'integration' }}
 
     # These permissions are required for OIDC authentication
     permissions:
@@ -85,11 +85,13 @@ jobs:
       - name: Cleanup Verification
         if: always()
         run: |
+          set -euo pipefail
           echo "Verifying cleanup..."
           # Check no test resources remain
           POLICIES=$(az policy definition list --query "[?contains(name, 'require-tag-example')]" -o tsv | wc -l)
           if [ "$POLICIES" -gt 0 ]; then
-            echo "Warning: Found $POLICIES lingering policy definitions"
+            echo "Error: Found $POLICIES lingering policy definitions"
+            exit 1
           else
             echo "All policy definitions cleaned up"
           fi
