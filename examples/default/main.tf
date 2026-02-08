@@ -14,7 +14,7 @@ provider "azurerm" {
 }
 
 # Example usage of the Azure Policy as JSON module
-module "azure_policy" {
+module "policy_library" {
   source = "../.."
 
   # Required: Path to policy definitions folder
