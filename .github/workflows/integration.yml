@@ -7,7 +7,7 @@ on:
       environment:
         description: 'Environment to run tests against'
         required: true
-        default: 'integration'
+        default: 'mp-prod'
         type: choice
         options:
           - integration
@@ -23,7 +23,7 @@ jobs:
   integration:
     name: Integration Tests
     runs-on: ubuntu-latest
-    environment: mp-prod
+    environment: ${{ inputs.environment || 'mp-prod' }}
 
     # These permissions are required for OIDC authentication
     permissions:
