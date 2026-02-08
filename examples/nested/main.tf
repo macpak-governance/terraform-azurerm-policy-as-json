@@ -14,8 +14,11 @@ provider "azurerm" {
 }
 
 # Example usage of the Azure Policy as JSON module with nested folder structure
-module "azure_policy" {
+module "policy_library" {
   source = "../.."
+  # For registry usage:
+  # source  = "your-org/policy-as-json/azurerm"
+  # version = "~> 1.0"
 
   # Required: Path to nested policy definitions folder
   policy_definitions_folder = "./policies"

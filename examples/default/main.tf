@@ -16,6 +16,9 @@ provider "azurerm" {
 # Example usage of the Azure Policy as JSON module
 module "policy_library" {
   source = "../.."
+  # For registry usage:
+  # source  = "your-org/policy-as-json/azurerm"
+  # version = "~> 1.0"
 
   # Required: Path to policy definitions folder
   policy_definitions_folder = "./policies"
