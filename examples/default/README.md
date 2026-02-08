@@ -57,8 +57,6 @@ terraform apply
 
 ## Requirements
 
-## Requirements
-
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.7 |
@@ -66,11 +64,7 @@ terraform apply
 
 ## Providers
 
-## Providers
-
 No providers.
-
-## Modules
 
 ## Modules
 
@@ -80,19 +74,13 @@ No providers.
 
 ## Resources
 
-## Resources
-
 No resources.
-
-## Inputs
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_subscription_id"></a> [subscription\_id](#input\_subscription\_id) | The Azure subscription ID where policies will be deployed. Can be set via ARM\_SUBSCRIPTION\_ID environment variable. | `string` | `null` | no |
-
-## Outputs
 
 ## Outputs
 

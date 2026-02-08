@@ -58,8 +58,6 @@ This example will create:
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
-## Requirements
-
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.7 |
@@ -67,11 +65,7 @@ This example will create:
 
 ## Providers
 
-## Providers
-
 No providers.
-
-## Modules
 
 ## Modules
 
@@ -81,17 +75,11 @@ No providers.
 
 ## Resources
 
-## Resources
-
 No resources.
 
 ## Inputs
 
-## Inputs
-
 No inputs.
-
-## Outputs
 
 ## Outputs
 
