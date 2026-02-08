@@ -1,0 +1,95 @@
+name: Integration Tests
+
+on:
+  # Manual trigger only - integration tests deploy real Azure resources
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to run tests against'
+        required: true
+        default: 'integration'
+        type: choice
+        options:
+          - integration
+  # Optional: Run weekly to catch Azure API changes
+  schedule:
+    - cron: '0 0 * * 0'  # Every Sunday at midnight UTC
+
+env:
+  TF_IN_AUTOMATION: true
+  ARM_SKIP_PROVIDER_REGISTRATION: true
+
+jobs:
+  integration:
+    name: Integration Tests
+    runs-on: ubuntu-latest
+    environment: mp-prod
+
+    # These permissions are required for OIDC authentication
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~> 1.12"
+
+      - name: Azure Login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Set Azure Environment Variables
+        run: |
+          echo "ARM_CLIENT_ID=${{ secrets.AZURE_CLIENT_ID }}" >> $GITHUB_ENV
+          echo "ARM_TENANT_ID=${{ secrets.AZURE_TENANT_ID }}" >> $GITHUB_ENV
+          echo "ARM_SUBSCRIPTION_ID=${{ secrets.AZURE_SUBSCRIPTION_ID }}" >> $GITHUB_ENV
+          echo "ARM_USE_OIDC=true" >> $GITHUB_ENV
+
+      - name: Terraform Init (Default Example)
+        working-directory: examples/default
+        run: terraform init
+
+      - name: Terraform Plan
+        working-directory: examples/default
+        run: terraform plan -out=tfplan
+
+      - name: Terraform Apply
+        working-directory: examples/default
+        run: terraform apply -auto-approve tfplan
+
+      - name: Verify Resources Created
+        run: |
+          echo "Verifying policy definitions..."
+          az policy definition list --query "[?contains(name, 'require-tag-example')]" -o table
+
+          echo "Verifying policy set definitions..."
+          az policy set-definition list --query "[?contains(name, 'tag-governance-initiative')]" -o table
+
+      - name: Terraform Destroy
+        if: always()
+        working-directory: examples/default
+        run: |
+          # Two-step destroy for proper ordering
+          # Step 1: Remove initiative references (handled by Terraform)
+          terraform destroy -auto-approve
+        continue-on-error: true
+
+      - name: Cleanup Verification
+        if: always()
+        run: |
+          echo "Verifying cleanup..."
+          # Check no test resources remain
+          POLICIES=$(az policy definition list --query "[?contains(name, 'require-tag-example')]" -o tsv | wc -l)
+          if [ "$POLICIES" -gt 0 ]; then
+            echo "Warning: Found $POLICIES lingering policy definitions"
+          else
+            echo "All policy definitions cleaned up"
+          fi
