@@ -13,7 +13,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Automatic recursive discovery of JSON files in nested folder structures
 - Support for both subscription and management group scopes
 - Automatic resolution of custom policy IDs in initiative references
-- Proper destroy ordering with `create_before_destroy` lifecycle
 - Comprehensive unit and integration tests
 - CI/CD pipeline with linting, validation, and testing
 - Examples for default and nested folder structures

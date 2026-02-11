@@ -13,13 +13,6 @@ resource "azurerm_policy_definition" "this" {
   policy_rule = jsonencode(try(each.value.policyRule, {}))
   parameters  = try(jsonencode(each.value.parameters), null)
   metadata    = try(jsonencode(each.value.metadata), null)
-
-  # Ensures correct destroy ordering: when a policy is removed, Terraform will
-  # first update any initiatives referencing it, then delete the policy.
-  # See: https://github.com/hashicorp/terraform-provider-azurerm/issues/15615
-  lifecycle {
-    create_before_destroy = true
-  }
 }
 
 resource "azurerm_policy_set_definition" "this" {
