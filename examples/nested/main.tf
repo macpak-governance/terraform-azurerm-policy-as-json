@@ -17,8 +17,8 @@ provider "azurerm" {
 module "policy_library" {
   source = "../.."
   # For registry usage:
-  # source  = "your-org/policy-as-json/azurerm"
-  # version = "~> 1.0"
+  # source  = "macpak-governance/policy-as-json/azurerm"
+  # version = "~> 0.1"
 
   # Required: Path to nested policy definitions folder
   policy_definitions_folder = "./policies"

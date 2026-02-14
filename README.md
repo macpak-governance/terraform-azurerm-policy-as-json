@@ -21,8 +21,8 @@ A Terraform module for managing Azure Policy definitions and initiatives using *
 
 ```hcl
 module "azure_policy" {
-  source  = "your-github-username/policy-as-json/azurerm"
-  version = "~> 1.0"
+  source  = "macpak-governance/policy-as-json/azurerm"
+  version = "~> 0.1"
 
   policy_definitions_folder = "./policies"
   policy_initiatives_folder = "./initiatives"
@@ -104,7 +104,8 @@ provider "azurerm" {
 }
 
 module "azure_policy" {
-  source = "your-github-username/policy-as-json/azurerm"
+  source  = "macpak-governance/policy-as-json/azurerm"
+  version = "~> 0.1"
 
   policy_definitions_folder = "./policies"
   policy_initiatives_folder = "./initiatives"
@@ -115,7 +116,8 @@ module "azure_policy" {
 
 ```hcl
 module "azure_policy" {
-  source = "your-github-username/policy-as-json/azurerm"
+  source  = "macpak-governance/policy-as-json/azurerm"
+  version = "~> 0.1"
 
   policy_definitions_folder = "./policies"
   policy_initiatives_folder = "./initiatives"
