@@ -243,9 +243,3 @@ Contributions welcome! Please:
 ## License
 
 MIT License - see [LICENSE](LICENSE) for details.
-
-## Related Projects
-
-- [gettek/policy-as-code](https://registry.terraform.io/modules/gettek/policy-as-code/azurerm) - Alternative with HCL per policy
-- [EPAC](https://azure.github.io/enterprise-azure-policy-as-code/) - Microsoft's PowerShell-based solution
-- [Azure Landing Zones](https://registry.terraform.io/modules/Azure/caf-enterprise-scale/azurerm) - Full landing zone with policies
